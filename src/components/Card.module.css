@@ -1,0 +1,25 @@
+.card {
+  background-color: var(--surface-container-high);
+  border-radius: 0.75rem; /* xl border radius per spec */
+  padding: 2rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  /* Deep shadow */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.card:hover {
+  background-color: var(--surface-bright);
+  /* Hover ghost shadow shift */
+  box-shadow: 0 4px 60px rgba(231, 229, 228, 0.05);
+  transform: translateY(-4px);
+}
+
+.header {
+  margin-bottom: 2rem; /* 32px or 48px vertical spacing per spec, no dividers */
+}
+
+.body {
+  color: var(--on-surface-variant);
+}

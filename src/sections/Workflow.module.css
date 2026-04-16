@@ -1,0 +1,14 @@
+.section {
+  background-color: var(--surface);
+  position: relative;
+}
+
+.header {
+  margin-bottom: 4rem;
+  max-width: 600px;
+}
+
+.container {
+  max-width: 800px; /* Constrain the workflow for better readability */
+  margin: 0 auto;
+}

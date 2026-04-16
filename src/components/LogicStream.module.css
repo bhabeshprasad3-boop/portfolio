@@ -1,0 +1,54 @@
+.streamContainer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding-left: 2rem;
+}
+
+.track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 7px; /* roughly centered on the 16px node */
+  width: 2px;
+  background-color: var(--surface-container-highest); /* equivalent to slightly lighter than surface-low */
+  background: linear-gradient(to bottom, var(--surface-container-high), var(--surface-container-lowest));
+}
+
+.nodeWrapper {
+  position: relative;
+}
+
+.node {
+  position: absolute;
+  left: -2rem; /* Pull back to the track */
+  top: 0.25rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--tertiary);
+  /* The glow-tertiary class is applied in JSX */
+}
+
+.content {
+  background-color: var(--surface-container-low);
+  padding: 2rem;
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+}
+
+.content:hover {
+  background-color: var(--surface-container-high);
+}
+
+.meta {
+  margin-bottom: 0.5rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  margin-bottom: 1rem;
+}

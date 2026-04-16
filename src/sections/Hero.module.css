@@ -1,0 +1,236 @@
+.heroSection {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: 8rem;
+  padding-bottom: 4rem;
+}
+
+.heroContainer {
+  position: relative;
+  z-index: 10;
+}
+
+/* 1. Backgrounds & Ambient FX */
+.ambientGrid {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(231, 229, 228, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(231, 229, 228, 0.02) 1px, transparent 1px);
+  mask-image: radial-gradient(circle at 70% 50%, black 20%, transparent 60%);
+  -webkit-mask-image: radial-gradient(circle at 70% 50%, black 20%, transparent 60%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ambientBlob1 {
+  position: absolute;
+  top: 10%; right: 10%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(189, 194, 255, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: floatBlob 15s infinite alternate ease-in-out;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ambientBlob2 {
+  position: absolute;
+  bottom: 0%; right: 30%;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(193, 128, 255, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: floatBlob2 20s infinite alternate ease-in-out;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes floatBlob {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-100px, 50px) scale(1.1); }
+}
+
+@keyframes floatBlob2 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(150px, -80px) scale(0.9); }
+}
+
+/* 2. Split Layout */
+.splitLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 5;
+}
+
+@media (min-width: 1024px) {
+  .splitLayout {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+  }
+}
+
+/* 3. Text Components */
+.contentColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+.contentColumn h1 {
+  margin: 1.5rem 0 2rem;
+  color: var(--on-surface);
+  line-height: 1.15;
+}
+
+.roleText {
+  color: var(--primary);
+  display: inline-block;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  position: relative;
+}
+
+.fadeRole {
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.description {
+  margin-bottom: 3rem;
+  max-width: 550px;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* 4. Visual Column & Elements */
+.visualColumn {
+  position: relative;
+  min-height: 500px;
+  display: none; 
+}
+
+@media (min-width: 992px) {
+  .visualColumn {
+    display: block;
+  }
+}
+
+.glassCard {
+  position: absolute;
+  top: 50%; left: 50%;
+  /* We remove transform: translate(-50%, -50%) from CSS because Framer Motion controls Transform, we will rely on centering via flex instead or adjust framer motion initial state. Actually, Framer Motion merges CSS transforms but to be safe we'll use top/left calc or let Framer Motion handle the x/y percent. */
+  margin-top: -150px;
+  margin-left: -170px;
+  width: 340px;
+  padding: 2.5rem 2rem;
+  border-radius: 1rem;
+  z-index: 10;
+  background-color: rgba(19, 19, 19, 0.45);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(72, 72, 72, 0.3);
+}
+
+.pulseDot {
+  width: 8px; height: 8px;
+  background-color: var(--primary);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(189, 194, 255, 0.5); }
+  70% { box-shadow: 0 0 0 10px rgba(189, 194, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(189, 194, 255, 0); }
+}
+
+.cardList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cardList li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--on-surface);
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+
+.cardIcon {
+  color: var(--tertiary);
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+/* Floating Badges */
+.floatingBadge {
+  position: absolute;
+  padding: 0.85rem 1.25rem;
+  border-radius: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  background-color: rgba(31, 32, 32, 0.6);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  z-index: 15;
+  border: 1px solid rgba(72, 72, 72, 0.5); /* subtle ghost outline */
+  transition: transform 0.3s ease;
+}
+
+.floatingBadge:hover {
+  transform: scale(1.05) !important;
+  border-color: rgba(189, 194, 255, 0.4);
+}
+
+.badgeIcon {
+  color: var(--primary);
+}
+
+.badge1 {
+  top: 15%; right: 0;
+  animation: floatBadge 6s infinite alternate ease-in-out;
+}
+
+.badge2 {
+  bottom: 20%; left: -5%;
+  animation: floatBadge 7s infinite alternate ease-in-out;
+  animation-delay: -2s;
+}
+
+.badge3 {
+  bottom: 0%; right: 10%;
+  animation: floatBadge 5s infinite alternate ease-in-out;
+  animation-delay: -4s;
+}
+
+@keyframes floatBadge {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-15px); }
+}

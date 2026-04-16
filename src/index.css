@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Architectural Depth Colors */
+  --surface: #0e0e0e;
+  --surface-container-lowest: #000000;
+  --surface-container-low: #131313;
+  --surface-container: #191a1a;
+  --surface-container-high: #1f2020;
+  --surface-bright: #2c2c2c;
+
+  --on-surface: #e7e5e4;
+  --on-surface-variant: #acabaa;
+
+  --primary: #bdc2ff;
+  --on-primary: #28329c;
+  --primary-container: #2f3aa3;
+  
+  --secondary-container: #313c4f;
+  --on-secondary-container: #b4c0d7;
+
+  --tertiary: #c180ff;
+
+  --outline: #767575;
+  --outline-variant: #484848;
+
+  /* Typography Scales */
+  --font-family: 'Inter', system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--surface);
+  color: var(--on-surface);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Typography Utility Classes */
+.display-lg {
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.display-md {
+  font-size: 2.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.label-metadata {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--on-surface-variant);
+  font-weight: 500;
+}
+
+.body-lg {
+  font-size: 1.125rem;
+  color: var(--on-surface-variant);
+}
+
+/* Depth & Layer Utilities */
+.ghost-border {
+  border: 1px solid rgba(72, 72, 72, 0.4); /* outline-variant at opacity */
+}
+
+.ghost-shadow {
+  box-shadow: 0 4px 60px rgba(231, 229, 228, 0.05); /* Tinted on-surface diffuse shadow */
+}
+
+.glass-panel {
+  background: rgba(19, 19, 19, 0.6); /* surface-container-low */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glow-primary {
+  box-shadow: 0 0 40px rgba(189, 194, 255, 0.15); /* primary */
+}
+
+.glow-tertiary {
+  box-shadow: 0 0 60px rgba(193, 128, 255, 0.15); /* tertiary */
+}
+
+.pill {
+  border-radius: 9999px;
+  background-color: var(--secondary-container);
+  color: var(--on-secondary-container);
+  padding: 0.25rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.transition-all-smooth {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hide default cursor on devices that have a fine pointing device (mouse) */
+@media (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
